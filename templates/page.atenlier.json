@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>The Savile Row Atelier</h1>",
+            "type_preset": "h1",
+            "alignment": "center"
+          }
+        },
+        "subtitle": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Where individual pattern drafting, hand-basted canvas, and lifetime restoration take place.</p>",
+            "type_preset": "paragraph",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": ["heading", "subtitle"],
+      "settings": {
+        "section_height": "medium",
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "bespoke_timeline": {
+      "type": "product-craft-story",
+      "blocks": {
+        "stage_1": {
+          "type": "step",
+          "settings": {
+            "step_number": "WEEK 01",
+            "title": "Measure & Cloth Selection",
+            "description": "<p>Over 30 anatomical measurements are recorded alongside archival cloth swatches from Yorkshire and Scotland.</p>"
+          }
+        },
+        "stage_2": {
+          "type": "step",
+          "settings": {
+            "step_number": "WEEK 04",
+            "title": "Basted Canvas Fitting",
+            "description": "<p>Your garment is assembled in basting thread so the Master Cutter can refine shoulder pitch, drape, and balance.</p>"
+          }
+        },
+        "stage_3": {
+          "type": "step",
+          "settings": {
+            "step_number": "WEEK 08",
+            "title": "Hand-Finishing & Delivery",
+            "description": "<p>Completed with hand-worked buttonholes, cupro lining, and inscribed with your personal archival number.</p>"
+          }
+        }
+      },
+      "block_order": ["stage_1", "stage_2", "stage_3"],
+      "settings": {
+        "subheading": "THE BESPOKE TIMELINE",
+        "heading": "Eight Weeks from Pattern to Delivery"
+      }
+    },
+    "salons": {
+      "type": "atelier-salons",
+      "blocks": {
+        "london": {
+          "type": "salon",
+          "settings": {
+            "city": "LONDON",
+            "title": "Savile Row Flagship",
+            "address": "14 Savile Row, Mayfair\nLondon W1S 3JN",
+            "hours": "Mon – Sat, 10:00 – 18:00 (By Appointment)",
+            "link_label": "BOOK FITTING →"
+          }
+        },
+        "new_york": {
+          "type": "salon",
+          "settings": {
+            "city": "NEW YORK",
+            "title": "Upper East Side Salon",
+            "address": "782 Madison Avenue\nNew York, NY 10065",
+            "hours": "Tue – Sat, 11:00 – 18:00 (By Appointment)",
+            "link_label": "BOOK FITTING →"
+          }
+        },
+        "milan": {
+          "type": "salon",
+          "settings": {
+            "city": "MILAN",
+            "title": "Brera Private Suite",
+            "address": "Via Solferino 18\n20121 Milano MI",
+            "hours": "By Private Invitation Only",
+            "link_label": "BOOK FITTING →"
+          }
+        }
+      },
+      "block_order": ["london", "new_york", "milan"],
+      "settings": {
+        "eyebrow": "PRIVATE SALONS",
+        "heading": "Visit Our Ateliers"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "bespoke_timeline",
+    "salons"
+  ]
+}

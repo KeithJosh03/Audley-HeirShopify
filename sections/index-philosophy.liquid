@@ -1,0 +1,378 @@
+{% comment %}
+  Section contract: Index Philosophy.
+  Renders a two-column editorial philosophy section with an italic founder quote
+  on the left and stacked craftsmanship/provenance pillar cards on the right.
+  @example
+  <!-- Configured in templates/index.json -->
+{% endcomment %}
+
+<section
+  class="audley-philosophy section-padding spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}"
+  {{ section.shopify_attributes }}
+>
+  <div class="audley-philosophy__container">
+    <div class="audley-philosophy__grid">
+      <div class="audley-philosophy__editorial">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="audley-philosophy__eyebrow">
+            <span class="audley-philosophy__rule" aria-hidden="true"></span>
+            <span>{{ section.settings.eyebrow | escape }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.quote != blank -%}
+          <blockquote class="audley-philosophy__quote">“{{ section.settings.quote | escape }}”</blockquote>
+        {%- endif -%}
+
+        {%- if section.settings.author_name != blank or section.settings.author_role != blank -%}
+          <div class="audley-philosophy__attribution">
+            {%- if section.settings.author_name != blank -%}
+              <cite class="audley-philosophy__author">{{ section.settings.author_name | escape }}</cite>
+            {%- endif -%}
+            {%- if section.settings.author_role != blank -%}
+              <span class="audley-philosophy__role">{{ section.settings.author_role | escape }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank or section.settings.secondary_cta_label != blank -%}
+          <div class="audley-philosophy__actions">
+            {%- if section.settings.cta_label != blank -%}
+              <a href="{{ section.settings.cta_link | default: '/pages/our-atelier' }}" class="audley-philosophy__cta">
+                {{ section.settings.cta_label | escape }}
+              </a>
+            {%- endif -%}
+            {%- if section.settings.secondary_cta_label != blank -%}
+              <a
+                href="{{ section.settings.secondary_cta_link | default: '/pages/heritage' }}"
+                class="audley-philosophy__cta"
+              >
+                {{ section.settings.secondary_cta_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="audley-philosophy__pillars">
+          {%- for block in section.blocks -%}
+            <div class="audley-philosophy__card" {{ block.shopify_attributes }}>
+              <div class="audley-philosophy__card-top">
+                {%- if block.settings.metric != blank -%}
+                  <span class="audley-philosophy__metric">{{ block.settings.metric | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.label != blank -%}
+                  <span class="audley-philosophy__label">{{ block.settings.label | escape }}</span>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="audley-philosophy__card-title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <p class="audley-philosophy__card-desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .audley-philosophy {
+    background-color: #f5f3ee;
+    color: #1c1b18;
+    border-top: 1px solid #e2ddd5;
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  }
+
+  .audley-philosophy__container {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--padding-lg);
+  }
+
+  .audley-philosophy__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap-xl);
+    align-items: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .audley-philosophy__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+  }
+
+  .audley-philosophy__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    font-size: var(--font-size--xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(36 59 50 / 0.85);
+    font-weight: 600;
+    margin-block-end: var(--gap-lg);
+  }
+
+  .audley-philosophy__rule {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    background-color: rgb(var(--color-foreground-rgb) / 0.35);
+  }
+
+  .audley-philosophy__quote {
+    margin: 0 0 var(--gap-lg) 0;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    max-width: 34ch;
+  }
+
+  .audley-philosophy__attribution {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .audley-philosophy__author {
+    font-style: normal;
+    font-size: var(--font-size--xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .audley-philosophy__role {
+    font-size: var(--font-size--xs);
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+  }
+
+  .audley-philosophy__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-lg);
+    margin-block-start: var(--gap-lg);
+  }
+
+  .audley-philosophy__cta {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1c1b18;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(28 27 24 / 0.35);
+    padding-block-end: 0.25rem;
+    transition: border-color 0.25s ease;
+  }
+
+  .audley-philosophy__cta:hover {
+    border-color: #1c1b18;
+  }
+
+  .audley-philosophy__pillars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+  }
+
+  .audley-philosophy__card {
+    background-color: #fcfbf8;
+    border: 1px solid #eae6dd;
+    padding: 1.75rem 2rem;
+  }
+
+  .audley-philosophy__card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--gap-sm);
+    margin-block-end: var(--gap-sm);
+  }
+
+  .audley-philosophy__metric {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1;
+    font-weight: 400;
+    color: #1c1b18;
+  }
+
+  .audley-philosophy__label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(36 59 50 / 0.85);
+    font-weight: 600;
+    text-align: end;
+  }
+
+  .audley-philosophy__card-title {
+    margin: 0 0 0.375rem 0;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .audley-philosophy__card-desc {
+    margin: 0;
+    font-size: var(--font-size--xs);
+    line-height: 1.55;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Philosophy",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE PHILOSOPHY OF PERMANENCE"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Editorial Quote",
+      "default": "We do not participate in seasons as commerce defines them. A true overcoat or bridle tote should mature alongside its keeper — gathering patina, recording journeys, and outliving trends."
+    },
+    {
+      "type": "text",
+      "id": "author_name",
+      "label": "Author Name",
+      "default": "ALISTAIR VANCE"
+    },
+    {
+      "type": "text",
+      "id": "author_role",
+      "label": "Author Role",
+      "default": "Master Cutter & Founder of Atelier Audley & Heir"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link Label",
+      "default": "EXPLORE THE ATELIER →"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary Link Label",
+      "default": "OUR HERITAGE →"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary Link"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Craft Pillar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "metric",
+          "label": "Metric / Symbol",
+          "default": "130+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Right Label",
+          "default": "BENCH HOURS"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Hand Craftsmanship Per Coat"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Floating horsehair canvas, hand-padded lapels, and bespoke horn buttons finished in our Savile Row workroom."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Philosophy",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "metric": "130+",
+            "label": "BENCH HOURS",
+            "title": "Hand Craftsmanship Per Coat",
+            "description": "Floating horsehair canvas, hand-padded lapels, and bespoke horn buttons finished in our Savile Row workroom."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "metric": "100%",
+            "label": "TRACEABLE PROVENANCE",
+            "title": "Unadulterated Organic Fibres",
+            "description": "Direct partnerships with heritage Scottish cashmere mills and single-estate tanneries in Somerset and Tuscany."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "metric": "∞",
+            "label": "BESPOKE LICENSE",
+            "title": "Lifetime Restoration Guarantee",
+            "description": "Complimentary seasonal re-conditioning, re-stitching, and hardware refurbishment for every numbered Audley & Heir piece."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

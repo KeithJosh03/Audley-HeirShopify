@@ -1,0 +1,263 @@
+{% comment %}
+  Section contract: Audley Footer.
+  Renders the 4-column Audley & Heir editorial footer ("The Private Ledger",
+  "Atelier Maisons", "Concierge", "Heritage") with a native customer newsletter
+  form and bottom legal/provenance bar.
+  @example
+  <!-- Configured in sections/footer-group.json -->
+{% endcomment %}
+
+<footer class="audley-footer" {{ section.shopify_attributes }}>
+  <div class="audley-footer__container">
+    <div class="audley-footer__grid">
+      <div class="audley-footer__ledger">
+        <span class="audley-footer__eyebrow">PRIVATE SALONS &amp; INQUIRIES</span>
+        <h2 class="audley-footer__heading">The Private Ledger</h2>
+        <p class="audley-footer__desc">
+          Patrons receive bespoke seasonal portfolios, private salon invitations, and confidential provenance notes prior to global unveiling.
+        </p>
+
+        {%- form 'customer', id: 'AudleyPrivateLedger', class: 'audley-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="audley-footer__status" role="status">
+              Thank you. Your name has been inscribed in The Private Ledger.
+            </p>
+          {%- elsif form.errors -%}
+            <p class="audley-footer__status" role="alert">
+              {{ form.errors.messages.email | default: 'Please enter a valid email address.' }}
+            </p>
+          {%- endif -%}
+
+          <div class="audley-footer__form-row">
+            <div class="audley-footer__input-wrap">
+              <label for="AudleyLedgerEmail-{{ section.id }}" class="audley-footer__label">EMAIL ADDRESS</label>
+              <input
+                id="AudleyLedgerEmail-{{ section.id }}"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                required
+                placeholder="patron@residence.com"
+                class="audley-footer__input"
+              >
+            </div>
+            <button type="submit" class="audley-footer__submit">INSCRIBE</button>
+          </div>
+        {%- endform -%}
+      </div>
+
+      <div class="audley-footer__col">
+        <span class="audley-footer__eyebrow">ATELIER MAISONS</span>
+        <div class="audley-footer__maison">
+          <strong class="audley-footer__maison-name">London — Mayfair</strong>
+          <span class="audley-footer__maison-addr">14 Savile Row, Mayfair, W1S 3JN</span>
+        </div>
+        <div class="audley-footer__maison">
+          <strong class="audley-footer__maison-name">New York — Upper East Side</strong>
+          <span class="audley-footer__maison-addr">782 Madison Avenue, NY 10065</span>
+        </div>
+        <div class="audley-footer__maison">
+          <strong class="audley-footer__maison-name">Tokyo — Ginza</strong>
+          <span class="audley-footer__maison-addr">6-10-1 Ginza, Chuo-ku, 104-0061</span>
+        </div>
+      </div>
+
+      <div class="audley-footer__col">
+        <span class="audley-footer__eyebrow">CONCIERGE</span>
+        <ul class="audley-footer__links" role="list">
+          <li><a href="/pages/concierge">Private Appointments</a></li>
+          <li><a href="/pages/concierge">Bespoke Commissions</a></li>
+          <li><a href="/pages/our-atelier">Archival Preservation</a></li>
+          <li><a href="/pages/contact">White-Glove Delivery</a></li>
+        </ul>
+      </div>
+
+      <div class="audley-footer__col">
+        <span class="audley-footer__eyebrow">HERITAGE</span>
+        <ul class="audley-footer__links" role="list">
+          <li><a href="/pages/our-atelier">The Workshop</a></li>
+          <li><a href="/pages/heritage">Material Provenance</a></li>
+          <li><a href="/pages/lookbook">Editorial Journal</a></li>
+          <li><a href="/policies/privacy-policy">Legal &amp; Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="audley-footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} AUDLEY &amp; HEIR LONDON. ALL RIGHTS RESERVED.</span>
+      <span>HANDMADE IN GREAT BRITAIN &nbsp;&bull;&nbsp; BY APPOINTMENT ONLY</span>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .audley-footer {
+    background-color: #f5f3ee;
+    color: #1c1b18;
+    border-top: 1px solid #e2ddd5;
+    padding-block: 4rem 2.5rem;
+  }
+
+  .audley-footer__container {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--padding-lg);
+  }
+
+  .audley-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block-end: 3.5rem;
+    border-bottom: 1px solid #e2ddd5;
+  }
+
+  @media screen and (min-width: 750px) {
+    .audley-footer__grid {
+      grid-template-columns: 1.6fr 1fr 0.75fr 0.75fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .audley-footer__eyebrow {
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(36 59 50 / 0.85);
+    font-weight: 600;
+    margin-block-end: 0.75rem;
+  }
+
+  .audley-footer__heading {
+    margin: 0 0 0.75rem 0;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+  }
+
+  .audley-footer__desc {
+    margin: 0 0 1.75rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: rgb(28 27 24 / 0.72);
+    max-width: 34ch;
+  }
+
+  .audley-footer__form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    max-width: 24rem;
+  }
+
+  .audley-footer__input-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .audley-footer__label {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(28 27 24 / 0.65);
+  }
+
+  .audley-footer__input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #cfc9be;
+    border-radius: 0;
+    padding: 0.5rem 0;
+    font-size: 0.8125rem;
+    color: #1c1b18;
+  }
+
+  .audley-footer__input::placeholder {
+    color: rgb(28 27 24 / 0.4);
+  }
+
+  .audley-footer__input:focus {
+    outline: none;
+    border-bottom-color: #1c1b18;
+  }
+
+  .audley-footer__submit {
+    background-color: #0e0e0d;
+    color: #ffffff;
+    border: 1px solid #0e0e0d;
+    border-radius: 0;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .audley-footer__status {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.75rem;
+    color: #243b32;
+  }
+
+  .audley-footer__maison {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-block-end: 0.875rem;
+  }
+
+  .audley-footer__maison-name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .audley-footer__maison-addr {
+    font-size: 0.75rem;
+    color: rgb(28 27 24 / 0.7);
+  }
+
+  .audley-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .audley-footer__links a {
+    font-size: 0.8125rem;
+    color: rgb(28 27 24 / 0.78);
+    text-decoration: none;
+  }
+
+  .audley-footer__links a:hover {
+    color: #1c1b18;
+  }
+
+  .audley-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-start: 1.75rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(28 27 24 / 0.65);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Audley Footer",
+  "settings": []
+}
+{% endschema %}
+

@@ -1,0 +1,67 @@
+{
+    "sections": {
+        "leather_hero": {
+            "type": "index-hero-video",
+            "blocks": {
+                "leather_slide": {
+                    "type": "hero_slide",
+                    "settings": {
+                        "video_url": "https://cdn.shopify.com/videos/c/o/v/63ff68dae88a4021921b2964ea8841ad.mp4",
+                        "subheading": "LEATHER GOODS // GUILD",
+                        "heading": "Italian Suede & Vegetable-Tanned Hides",
+                        "description": "Burnished by hand in European tanneries to develop a rich, natural patina over a lifetime of wear.",
+                        "btn_1_text": "DISCOVER FOOTWEAR",
+                        "btn_1_link": "",
+                        "btn_2_text": "ACCESSORY COLLECTION",
+                        "btn_2_link": ""
+                    }
+                }
+            },
+            "block_order": [
+                "leather_slide"
+            ],
+            "settings": {}
+        },
+        "leather_capsule": {
+            "type": "index-capsule-grid",
+            "blocks": {
+                "item_1": {
+                    "type": "capsule_item",
+                    "settings": {
+                        "image": "shopify://shop_images/lucid-origin_A_complete_studio_product_shot_of_a_pair_of_rich_chestnut_brown_Italian_suede_dr-0.jpg",
+                        "badge": "ESSENTIAL",
+                        "title": "The Mayfair Suede Loafer",
+                        "category": "Footwear",
+                        "price": "£1,450",
+                        "link": ""
+                    }
+                },
+                "item_2": {
+                    "type": "capsule_item",
+                    "settings": {
+                        "image": "shopify://shop_images/lucid-origin_A_complete_studio_product_shot_of_a_warm_alabaster_cotton-twill_baseball_cap_dis-0.jpg",
+                        "badge": "LIMITED",
+                        "title": "The Piccadilly Twill Ball Cap",
+                        "category": "Headwear & Accessories",
+                        "price": "£1,450",
+                        "link": ""
+                    }
+                }
+            },
+            "block_order": [
+                "item_1",
+                "item_2"
+            ],
+            "settings": {
+                "subheading": "CRAFTSMANSHIP",
+                "heading": "Leather & Accessories",
+                "view_all_text": "EXPLORE ALL GOODS",
+                "view_all_link": ""
+            }
+        }
+    },
+    "order": [
+        "leather_hero",
+        "leather_capsule"
+    ]
+}

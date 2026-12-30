@@ -1,0 +1,234 @@
+{% comment %}
+  Section contract: Product Craft Story.
+  Renders a luxury editorial narrative breakdown for the bespoke product template,
+  featuring an editorial narrative heading, subtitle, and multi-step craft discipline cards.
+  @example
+  <!-- Configured in templates/product.editorial.json -->
+{% endcomment %}
+
+<section
+  class="product-craft-story section-padding spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}"
+  {{ section.shopify_attributes }}
+>
+  <div class="product-craft-story__container">
+    {% if section.settings.subheading != blank or section.settings.heading != blank %}
+      <div class="product-craft-story__header">
+        {% if section.settings.subheading != blank %}
+          <span class="product-craft-story__subheading">{{ section.settings.subheading }}</span>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="product-craft-story__heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="product-craft-story__grid">
+      {% for block in section.blocks %}
+        <div class="product-craft-story__card" {{ block.shopify_attributes }}>
+          {% if block.settings.step_number != blank %}
+            <span class="product-craft-story__step">{{ block.settings.step_number }}</span>
+          {% endif %}
+          {% if block.settings.title != blank %}
+            <h3 class="product-craft-story__title">{{ block.settings.title }}</h3>
+          {% endif %}
+          {% if block.settings.description != blank %}
+            <div class="product-craft-story__description rte">
+              {{ block.settings.description }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .product-craft-story {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--padding-2xl);
+  }
+
+  .product-craft-story__container {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--padding-lg);
+  }
+
+  .product-craft-story__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xs);
+    margin-block-end: var(--gap-xl);
+    max-width: 48rem;
+  }
+
+  .product-craft-story__subheading {
+    font-size: var(--font-size--xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+    font-weight: 500;
+  }
+
+  .product-craft-story__heading {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .product-craft-story__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap-md);
+
+    @media screen and (min-width: 750px) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-lg);
+    }
+  }
+
+  .product-craft-story__card {
+    background-color: rgb(var(--color-foreground-rgb) / 0.02);
+    border: 1px solid var(--color-border);
+    padding: var(--padding-xl) var(--padding-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    transition: border-color var(--animation-speed) ease;
+  }
+
+  .product-craft-story__card:hover {
+    border-color: rgb(var(--color-foreground-rgb) / 0.3);
+  }
+
+  .product-craft-story__step {
+    font-size: var(--font-size--xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+  }
+
+  .product-craft-story__title {
+    font-size: var(--font-size--sm);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .product-craft-story__description {
+    font-size: var(--font-size--xs);
+    line-height: 1.6;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    margin: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product Craft Story",
+  "tag": "section",
+  "class": "product-craft-story-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "TAILORING ATELIER // CRAFT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Sixty-Eight Hours of Solitary Hand Needlework"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Craft Discipline",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.heading",
+          "default": "Floating Canvas"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:settings.text",
+          "default": "<p>True horsehair canvas is basted entirely by hand, allowing the garment to adapt to your unique posture over decades of wear.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Craft Story",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Floating Canvas",
+            "description": "<p>True horsehair canvas is basted entirely by hand, allowing the garment to adapt to your unique posture over decades of wear.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Hand Padding",
+            "description": "<p>Lapels are shaped with thousand-stitch hand padding to create the timeless rolled finish that machine pressing can never replicate.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Bespoke Lining",
+            "description": "<p>Slip-stitched cupro sleeve and body lining ensures friction-free movement, thermal balance, and immaculate interior presentation.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

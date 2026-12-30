@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "lookbook": {
+      "type": "lookbook-editorial",
+      "blocks": {
+        "look_1": {
+          "type": "look",
+          "settings": {
+            "title": "Look 01 — Savile Row",
+            "caption": "Unstructured British racing green wool paired with fine-gauge cashmere and hand-lasted suede."
+          }
+        },
+        "look_2": {
+          "type": "look",
+          "settings": {
+            "title": "Look 02 — Mayfair",
+            "caption": "Pleated worsted wool trousers balanced with a warm alabaster knit and bridle leather."
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2"
+      ],
+      "settings": {
+        "eyebrow": "AUTUMN / WINTER ARCHIVE",
+        "heading": "The Atelier Lookbook"
+      }
+    }
+  },
+  "order": [
+    "lookbook"
+  ]
+}

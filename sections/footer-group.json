@@ -1,0 +1,13 @@
+{
+  "type": "footer",
+  "name": "t:names.footer",
+  "sections": {
+    "audley_footer": {
+      "type": "audley-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "audley_footer"
+  ]
+}

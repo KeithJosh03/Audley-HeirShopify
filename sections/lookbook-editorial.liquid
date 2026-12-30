@@ -1,0 +1,342 @@
+{% comment %}
+  Section contract: Lookbook Editorial.
+  Renders an asymmetric editorial lookbook where each look block pairs a
+  campaign image with a sticky "Shop the Silhouette" list of up to 3 products.
+  @example
+  <!-- Configured in templates/page.lookbook.json -->
+{% endcomment %}
+
+<section
+  class="lookbook-editorial section-padding spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}"
+  {{ section.shopify_attributes }}
+>
+  <div class="lookbook-editorial__container">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <header class="lookbook-editorial__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="lookbook-editorial__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h1 class="lookbook-editorial__heading">{{ section.settings.heading | escape }}</h1>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <div class="lookbook-editorial__list">
+      {%- for block in section.blocks -%}
+        <article class="lookbook-editorial__look" {{ block.shopify_attributes }}>
+          <div class="lookbook-editorial__media">
+            {%- if block.settings.image != blank -%}
+              {%- assign look_alt = block.settings.title | default: block.settings.image.alt -%}
+              {{
+                block.settings.image
+                | image_url: width: 1600
+                | image_tag:
+                  widths: '600, 900, 1200, 1600',
+                  sizes: '(min-width: 750px) 60vw, 100vw',
+                  alt: look_alt,
+                  loading: 'lazy',
+                  class: 'lookbook-editorial__img'
+              }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'lookbook-editorial__img lookbook-editorial__placeholder' }}
+            {%- endif -%}
+          </div>
+
+          <div class="lookbook-editorial__sidebar">
+            <div class="lookbook-editorial__sticky">
+              {%- if block.settings.title != blank -%}
+                <h2 class="lookbook-editorial__look-title">{{ block.settings.title | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.caption != blank -%}
+                <p class="lookbook-editorial__caption">{{ block.settings.caption | escape }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.product_1 != blank
+                or block.settings.product_2 != blank
+                or block.settings.product_3 != blank
+              -%}
+                <div class="lookbook-editorial__silhouette">
+                  <span class="lookbook-editorial__silhouette-label">Shop the Silhouette</span>
+                  <ul class="lookbook-editorial__products" role="list">
+                    {%- for i in (1..3) -%}
+                      {%- assign product_key = 'product_' | append: i -%}
+                      {%- assign item = block.settings[product_key] -%}
+                      {%- if item != blank -%}
+                        <li class="lookbook-editorial__product">
+                          <a href="{{ item.url }}" class="lookbook-editorial__product-link">
+                            <div class="lookbook-editorial__thumb">
+                              {%- if item.featured_image != blank -%}
+                                {{
+                                  item.featured_image
+                                  | image_url: width: 240
+                                  | image_tag:
+                                    widths: '120, 240',
+                                    sizes: '72px',
+                                    alt: item.title,
+                                    loading: 'lazy',
+                                    class: 'lookbook-editorial__thumb-img'
+                                }}
+                              {%- else -%}
+                                {{ 'product-1' | placeholder_svg_tag: 'lookbook-editorial__thumb-img' }}
+                              {%- endif -%}
+                            </div>
+                            <div class="lookbook-editorial__product-meta">
+                              <span class="lookbook-editorial__product-title">{{ item.title | escape }}</span>
+                              <span class="lookbook-editorial__product-price">{{ item.price | money }}</span>
+                            </div>
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .lookbook-editorial {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    padding-block: var(--padding-2xl);
+  }
+
+  .lookbook-editorial__container {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--padding-lg);
+  }
+
+  .lookbook-editorial__header {
+    margin-block-end: var(--gap-2xl);
+    border-bottom: 1px solid var(--color-border);
+    padding-block-end: var(--padding-lg);
+  }
+
+  .lookbook-editorial__eyebrow {
+    display: block;
+    font-size: var(--font-size--xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+    margin-block-end: var(--gap-xs);
+  }
+
+  .lookbook-editorial__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .lookbook-editorial__list {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+  }
+
+  .lookbook-editorial__look {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap-xl);
+    align-items: start;
+  }
+
+  @media screen and (min-width: 750px) {
+    .lookbook-editorial__look {
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--gap-2xl);
+    }
+
+    .lookbook-editorial__sticky {
+      position: sticky;
+      top: var(--header-height, 4.5rem);
+    }
+  }
+
+  .lookbook-editorial__media {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .lookbook-editorial__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .lookbook-editorial__look-title {
+    margin: 0 0 var(--gap-xs) 0;
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 400;
+  }
+
+  .lookbook-editorial__caption {
+    margin: 0 0 var(--gap-lg) 0;
+    font-size: var(--font-size--sm);
+    line-height: 1.6;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+  }
+
+  .lookbook-editorial__silhouette-label {
+    display: block;
+    font-size: var(--font-size--xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-block-end: var(--padding-xs);
+    margin-block-end: var(--gap-sm);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .lookbook-editorial__products {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+  }
+
+  .lookbook-editorial__product-link {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+    text-decoration: none;
+    color: inherit;
+    padding-block: var(--padding-xs);
+  }
+
+  .lookbook-editorial__thumb {
+    width: 4.5rem;
+    aspect-ratio: 3 / 4;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: rgb(var(--color-foreground-rgb) / 0.04);
+  }
+
+  .lookbook-editorial__thumb-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lookbook-editorial__product-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .lookbook-editorial__product-title {
+    font-size: var(--font-size--sm);
+    font-weight: 500;
+  }
+
+  .lookbook-editorial__product-price {
+    font-size: var(--font-size--xs);
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lookbook Editorial",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "AUTUMN / WINTER ARCHIVE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Atelier Lookbook"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Editorial Look",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Campaign Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Look Title",
+          "default": "Look 01 — Savile Row"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Editorial Caption",
+          "default": "Unstructured British racing green wool paired with fine-gauge cashmere and hand-lasted suede."
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Garment 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Garment 2"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Garment 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook Editorial",
+      "blocks": [
+        {
+          "type": "look"
+        },
+        {
+          "type": "look"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

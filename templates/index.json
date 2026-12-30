@@ -1,0 +1,359 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cinematic_hero_video": {
+      "type": "index-hero-video",
+      "blocks": {
+        "hero_slide_QXgQ6M": {
+          "type": "hero_slide",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/5160d17be730483bb3efe26769382bd9.mp4",
+            "subheading": "AUDLEY & HEIR",
+            "heading": "The Oxford Fine-Gauge Rollneck",
+            "description": "British racing green wool, structured silhouette, and bespoke detailing.",
+            "btn_1_text": "DISCOVER LOOK",
+            "btn_1_link": "shopify://products/the-oxford-fine-gauge-rollneck",
+            "btn_2_text": "VIEW ALL PIECES",
+            "btn_2_link": "shopify://collections/all"
+          }
+        },
+        "hero_slide_K9TWTq": {
+          "type": "hero_slide",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/63ff68dae88a4021921b2964ea8841ad.mp4",
+            "subheading": "AUDLEY & HEIR",
+            "heading": "The Mayfair Suede Loafer",
+            "description": "British racing green wool, structured silhouette, and bespoke detailing.",
+            "btn_1_text": "DISCOVER LOOK",
+            "btn_1_link": "shopify://products/the-mayfair-suede-loafer",
+            "btn_2_text": "VIEW ALL PIECES",
+            "btn_2_link": "shopify://collections/all"
+          }
+        },
+        "hero_slide_cWhfD3": {
+          "type": "hero_slide",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/977724e4d87c4f4e94205af6ef244d90.mp4",
+            "subheading": "AUDLEY & HEIR",
+            "heading": "The Belgravia Structured Blazer",
+            "description": "British racing green wool, structured silhouette, and bespoke detailing.",
+            "btn_1_text": "DISCOVER LOOK",
+            "btn_1_link": "shopify://products/the-belgravia-structured-blazer",
+            "btn_2_text": "VIEW ALL PIECES",
+            "btn_2_link": "shopify://collections/all"
+          }
+        },
+        "hero_slide_akt6Rc": {
+          "type": "hero_slide",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/59f5d26c5b5a434f965683b0bd0a8c40.mp4",
+            "subheading": "AUDLEY & HEIR",
+            "heading": "The Kensington Pleated Wool Trouser",
+            "description": "British racing green wool, structured silhouette, and bespoke detailing.",
+            "btn_1_text": "DISCOVER LOOK",
+            "btn_1_link": "shopify://products/the-kensington-pleated-wool-trouser",
+            "btn_2_text": "VIEW ALL PIECES",
+            "btn_2_link": "shopify://collections/all"
+          }
+        },
+        "hero_slide_KG6VMD": {
+          "type": "hero_slide",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/7b33aa1645124b4baeab32a4111a27f7.mp4",
+            "subheading": "AUDLEY & HEIR",
+            "heading": "The Mayfair Cashmere Crewneck",
+            "description": "British racing green wool, structured silhouette, and bespoke detailing.",
+            "btn_1_text": "DISCOVER LOOK",
+            "btn_1_link": "shopify://products/the-mayfair-cashmere-crewneck",
+            "btn_2_text": "VIEW ALL PIECES",
+            "btn_2_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "hero_slide_QXgQ6M",
+        "hero_slide_K9TWTq",
+        "hero_slide_cWhfD3",
+        "hero_slide_akt6Rc",
+        "hero_slide_KG6VMD"
+      ],
+      "settings": {}
+    },
+    "curated_capsule_grid": {
+      "type": "index-capsule-grid",
+      "blocks": {
+        "capsule_item_YR7WU6": {
+          "type": "capsule_item",
+          "settings": {
+            "image": "shopify://shop_images/lucid-origin_A_complete_studio_product_shot_of_a_pair_of_rich_chestnut_brown_Italian_suede_dr-0.jpg",
+            "badge": "",
+            "title": "The Mayfair Suede Loafer",
+            "category": "Footwear",
+            "price": "£1,450",
+            "link": "shopify://products/the-mayfair-suede-loafer"
+          }
+        },
+        "capsule_item_qa9mmT": {
+          "type": "capsule_item",
+          "settings": {
+            "image": "shopify://shop_images/lucid-origin_A_complete_studio_product_shot_of_a_warm_alabaster_cotton-twill_baseball_cap_dis-0.jpg",
+            "badge": "",
+            "title": "The Piccadilly Twill Ball Cap",
+            "category": "Headwear & Accessories",
+            "price": "£1,450",
+            "link": "shopify://products/the-piccadilly-twill-ball-cap"
+          }
+        },
+        "capsule_item_iUeVcU": {
+          "type": "capsule_item",
+          "settings": {
+            "image": "shopify://shop_images/lucid-origin_A_high-fashion_full-torso_studio_product_shot_showing_the_complete_slate_navy_fi-0.jpg",
+            "badge": "",
+            "title": "The Oxfor Fine-Gauge Rollneck",
+            "category": "Tops",
+            "price": "£1,450",
+            "link": "shopify://products/the-oxford-fine-gauge-rollneck"
+          }
+        },
+        "capsule_item_mFKyfQ": {
+          "type": "capsule_item",
+          "settings": {
+            "image": "shopify://shop_images/lucid-origin_Studio_product_photography_of_deep_charcoal_tailored_pleated_wool_trousers_hangi-0_1.jpg",
+            "badge": "",
+            "title": "The Kensington Pleated Wool Trouser",
+            "category": "Pants",
+            "price": "£1,450",
+            "link": "shopify://products/the-kensington-pleated-wool-trouser"
+          }
+        },
+        "capsule_item_1": {
+          "type": "capsule_item",
+          "settings": {
+            "image": "shopify://shop_images/lucid-origin_Professional_studio_product_shot_of_a_British_racing_green_unstructured_wool_bla-0.jpg",
+            "badge": "",
+            "title": "The Belgravia Blazer",
+            "category": "Outerwear & Layers",
+            "price": "£1,450",
+            "link": "shopify://products/the-belgravia-structured-blazer"
+          }
+        },
+        "capsule_item_2": {
+          "type": "capsule_item",
+          "settings": {
+            "image": "shopify://shop_images/lucid-origin_A_high-fashion_studio_close-up_shot_of_a_minimalist_warm_alabaster_cashmere_crew-0.jpg",
+            "badge": "",
+            "title": "The Mayfair Cashmere Crewneck",
+            "category": "Tops",
+            "price": "£980",
+            "link": "shopify://products/the-mayfair-cashmere-crewneck"
+          }
+        }
+      },
+      "block_order": [
+        "capsule_item_YR7WU6",
+        "capsule_item_qa9mmT",
+        "capsule_item_iUeVcU",
+        "capsule_item_mFKyfQ",
+        "capsule_item_1",
+        "capsule_item_2"
+      ],
+      "settings": {
+        "collection": "all",
+        "subheading": "PORTFOLIO INDEX",
+        "heading": "Curated Disciplines",
+        "view_all_text": "EXPLORE ARCHIVES",
+        "view_all_link": "shopify://collections/all"
+      }
+    },
+    "philosophy": {
+      "type": "index-philosophy",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "metric": "130+",
+            "label": "BENCH HOURS",
+            "title": "Hand Craftsmanship Per Coat",
+            "description": "Floating horsehair canvas, hand-padded lapels, and bespoke horn buttons finished in our Savile Row workroom."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "metric": "100%",
+            "label": "TRACEABLE PROVENANCE",
+            "title": "Unadulterated Organic Fibres",
+            "description": "Direct partnerships with heritage Scottish cashmere mills and single-estate tanneries in Somerset and Tuscany."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "metric": "∞",
+            "label": "BESPOKE LICENSE",
+            "title": "Lifetime Restoration Guarantee",
+            "description": "Complimentary seasonal re-conditioning, re-stitching, and hardware refurbishment for every numbered Audley & Heir piece."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3"
+      ],
+      "settings": {
+        "eyebrow": "THE PHILOSOPHY OF PERMANENCE",
+        "quote": "We do not participate in seasons as commerce defines them. A true overcoat or bridle tote should mature alongside its keeper — gathering patina, recording journeys, and outliving trends.",
+        "author_name": "ALISTAIR VANCE",
+        "author_role": "Master Cutter & Founder of Atelier Audley & Heir",
+        "cta_label": "EXPLORE THE ATELIER →",
+        "cta_link": "shopify://pages/our-atelier",
+        "secondary_cta_label": "OUR HERITAGE →",
+        "secondary_cta_link": "shopify://pages/heritage"
+      }
+    },
+    "consultation_banner": {
+      "type": "index-consultation-banner",
+      "settings": {
+        "eyebrow": "PRIVATE COMMISSIONS",
+        "heading": "Reserve a Private Salon Consultation",
+        "description": "Experience individual cloth selection, tailored measure, and discreet atelier commissioning at our Savile Row salon or private residence appointment.",
+        "primary_label": "BOOK APPOINTMENT",
+        "primary_link": "shopify://pages/contact",
+        "secondary_label": "REQUEST SPECIMEN SWATCHES →",
+        "secondary_link": "shopify://pages/contact"
+      }
+    },
+    "hero_marquee": {
+      "type": "marquee",
+      "blocks": {
+        "marquee_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>HANDCRAFTED IN SAVILE ROW &amp; FLORENCE</p>",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap"
+          }
+        },
+        "marquee_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>UNCOMPROMISING MATERIALS</p>",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap"
+          }
+        },
+        "marquee_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>BRITISH RACING GREEN &amp; ALABASTER</p>",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap"
+          }
+        },
+        "marquee_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>PERPETUAL PATINA</p>",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap"
+          }
+        },
+        "marquee_5": {
+          "type": "text",
+          "settings": {
+            "text": "<p>MADE TO ENDURE DECADES</p>",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap"
+          }
+        },
+        "marquee_6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>QUIET CONFIDENCE</p>",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap"
+          }
+        }
+      },
+      "block_order": [
+        "marquee_1",
+        "marquee_2",
+        "marquee_3",
+        "marquee_4",
+        "marquee_5",
+        "marquee_6"
+      ],
+      "settings": {
+        "movement_direction": "normal",
+        "background_color": "#EFECE6",
+        "padding-block-start": 16,
+        "padding-block-end": 16,
+        "gap_between_elements": 32
+      }
+    }
+  },
+  "order": [
+    "cinematic_hero_video",
+    "hero_marquee",
+    "curated_capsule_grid",
+    "philosophy",
+    "consultation_banner"
+  ]
+}

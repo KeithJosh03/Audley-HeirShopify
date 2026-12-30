@@ -1,0 +1,158 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "settings": {
+            "text": "<p>THE HERITAGE & ATELIER</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h1",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "subtitle": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Enduring garments shaped by British tailoring discipline, rare natural fibres, and unhurried European craftsmanship.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "subtitle"
+      ],
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/lucid-origin_Atmospheric_editorial_wide_shot_of_a_historic_British_Savile_Row_tailoring_ateli-0_79085147-fac1-4ffb-866c-737f27b9bbfa.jpg",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "section_height_custom": 50,
+        "background_color": "",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "worsted_wool": {
+      "type": "heritage-material",
+      "settings": {
+        "image": "shopify://shop_images/British_Worsted_Wool_fb2953fa-3981-45d4-9d9e-98d66952ff07.jpg",
+        "media_position": "left",
+        "heading": "01 / BRITISH WORSTED WOOL",
+        "body": "<p>Woven in the historic textile mills of West Yorkshire, our high-twist worsted wool is prized for its natural resilience, breathability, and crisp drape. Spun from long-staple fleece and finished with pure Pennine water, each cloth holds a razor-sharp crease while softening gracefully over decades of wear.</p>",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "mongolian_cashmere": {
+      "type": "heritage-material",
+      "settings": {
+        "image": "shopify://shop_images/Mongolian_Cashmere.jpg",
+        "media_position": "right",
+        "heading": "02 / MONGOLIAN CASHMERE",
+        "body": "<p>Sourced from nomadic herding cooperatives across the Inner Mongolian plateau, our Grade-A cashmere is combed exclusively during the spring moult to harvest only the longest, finest underfleece fibres. Knitted in dense two-ply gauges, it delivers weightless warmth and an unmistakable, cloud-like handfeel.</p>",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "marche_leathercraft": {
+      "type": "heritage-material",
+      "settings": {
+        "image": "shopify://shop_images/Marche_Italian_Leathercraft.jpg",
+        "media_position": "left",
+        "heading": "03 / MARCHE ITALIAN LEATHERCRAFT",
+        "body": "<p>In the coastal hills of Italy's Marche region, third-generation shoemakers hand-last and apron-stitch our footwear from supple, full-grain calfskin suede and vegetable-tanned hides. Built without rigid synthetic linings, every pair moulds to the contours of your stride from the very first step.</p><p></p>",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "philosophy": {
+      "type": "index-philosophy",
+      "settings": {
+        "eyebrow": "HOUSE PHILOSOPHY",
+        "quote": "True luxury never announces itself; it is felt in the quiet weight of a shoulder seam, the honest grain of unbleached fibre, and a silhouette built to outlive every season.",
+        "author_name": "ALISTAIR VANCE",
+        "author_role": "FOUNDER, AUDLEY & HEIR",
+        "cta_label": "EXPLORE THE ATELIER →",
+        "cta_link": "",
+        "secondary_cta_label": "OUR HERITAGE →",
+        "secondary_cta_link": "",
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "worsted_wool",
+    "mongolian_cashmere",
+    "marche_leathercraft",
+    "philosophy"
+  ]
+}

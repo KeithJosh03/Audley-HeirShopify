@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "concierge": {
+      "type": "concierge-booking",
+      "settings": {
+        "eyebrow": "PRIVATE CLIENT SERVICES",
+        "heading": "Private Salon & Bespoke Appointments",
+        "description": "Arrange a private fitting at our Savile Row salon, a virtual styling consultation, or a bespoke tailoring inquiry."
+      }
+    }
+  },
+  "order": [
+    "concierge"
+  ]
+}
+

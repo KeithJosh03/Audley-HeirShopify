@@ -1,0 +1,246 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "grid",
+            "media_columns": "two",
+            "image_gap": 12,
+            "large_first_image": true,
+            "constrain_to_viewport": false,
+            "media_fit": "cover",
+            "aspect_ratio": "4 / 5",
+            "media_radius": 0,
+            "extend_media": true,
+            "zoom": true,
+            "video_loop": true,
+            "hide_variants": false
+          }
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "gap": 16,
+            "sticky_details_desktop": true,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 32,
+            "padding-inline-end": 32
+          },
+          "blocks": {
+            "eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "type_preset": "paragraph",
+                "alignment": "left"
+              }
+            },
+            "title": {
+              "type": "product-title",
+              "settings": {}
+            },
+            "price": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false
+              }
+            },
+            "variant_picker": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "alignment": "left"
+              }
+            },
+            "buy_buttons": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "show_pickup_availability": false,
+                "gift_card_form": false
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "disabled": true,
+                  "settings": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button"
+                  }
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "disabled": true,
+                  "settings": {}
+                }
+              }
+            },
+            "accordions": {
+              "type": "accordion",
+              "settings": {
+                "icon": "caret",
+                "dividers": true,
+                "type_preset": "h6"
+              },
+              "blocks": {
+                "material_provenance": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Material & Provenance",
+                    "open_by_default": true
+                  },
+                  "blocks": {
+                    "content": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Woven in small batches by heritage British and Italian mills — mid-to-heavyweight archival cloth.</p>"
+                      }
+                    }
+                  },
+                  "block_order": ["content"]
+                },
+                "size_drape": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Size & Drape Guide",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "content": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Tailored for a relaxed architectural drape. Take your normal size.</p>"
+                      }
+                    }
+                  },
+                  "block_order": ["content"]
+                },
+                "care_preservation": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Care & Preservation",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "content": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Specialist dry clean only. Brush lightly with a soft garment brush and store on a contoured cedar hanger.</p>"
+                      }
+                    }
+                  },
+                  "block_order": ["content"]
+                }
+              },
+              "block_order": [
+                "material_provenance",
+                "size_drape",
+                "care_preservation"
+              ]
+            }
+          },
+          "block_order": [
+            "eyebrow",
+            "title",
+            "price",
+            "variant_picker",
+            "buy_buttons",
+            "accordions"
+          ]
+        }
+      },
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 32,
+        "padding-block-start": 24,
+        "padding-block-end": 48
+      }
+    },
+    "craft_story": {
+      "type": "product-craft-story",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Floating Canvas",
+            "description": "<p>True horsehair canvas is basted entirely by hand, allowing the garment to adapt to your unique posture over decades of wear.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Hand Padding",
+            "description": "<p>Lapels are shaped with thousand-stitch hand padding to create the timeless rolled finish that machine pressing can never replicate.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Bespoke Lining",
+            "description": "<p>Slip-stitched cupro sleeve and body lining ensures friction-free movement, thermal balance, and immaculate interior presentation.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "recommendation_type": "related",
+        "layout_type": "grid",
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 16,
+        "rows_gap": 24,
+        "padding-block-start": 48,
+        "padding-block-end": 64
+      },
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Complete the Silhouette</h2>",
+            "type_preset": "h3"
+          }
+        }
+      },
+      "block_order": ["heading"]
+    }
+  },
+  "order": [
+    "main",
+    "craft_story",
+    "recommendations"
+  ]
+}
